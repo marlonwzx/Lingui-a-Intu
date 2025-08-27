@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Art Rugal</title>
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-[#fdf6f0] text-gray-800">
+  <div id="root"></div>
+
+  <!-- React 18 UMD -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <!-- Framer Motion UMD -->
+  <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+
+  <script>
+    const { useState } = React;
+    const { motion, AnimatePresence } = window.framerMotion;
+
+    function RestauranteSite() {
+      const [menuOpen, setMenuOpen] = useState(false);
+
+      return (
+        React.createElement('div', { className: 'min-h-screen' },
+          /* Header */
+          React.createElement('header', { className: 'bg-white shadow-md sticky top-0 z-50' },
+            React.createElement('div', { className: 'max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center' },
+              React.createElement('div', { className: 'flex items-center space-x-3' },
+                React.createElement('img', { src: './assets/logo.jpg', alt: 'Logo', width: 45, height: 45, className: 'rounded-full' }),
+                React.createElement('h1', { className: 'text-xl sm:text-2xl font-bold text-[#a0522d]' }, 'Art Rugal')
+              ),
+              React.createElement('nav', { className: 'hidden md:flex space-x-6' },
+                React.createElement('a', { href: '#sobre', className: 'hover:text-[#a0522d]' }, 'Sobre'),
+                React.createElement('a', { href: '#cardapio', className: 'hover:text-[#a0522d]' }, 'Cardápio'),
+                React.createElement('a', { href: '#contato', className: 'hover:text-[#a0522d]' }, 'Contato')
+              ),
+              React.createElement('button', {
+                onClick: () => setMenuOpen(!menuOpen),
+                className: 'md:hidden focus:outline-none'
+              }, React.createElement('span', { className: 'text-3xl text-[#a0522d]' }, '☰'))
+            ),
+            React.createElement(AnimatePresence, null,
+              menuOpen && React.createElement(motion.div, {
+                initial: { y: -50, opacity: 0 },
+                animate: { y: 0, opacity: 1 },
+                exit: { y: -50, opacity: 0 },
+                transition: { duration: 0.3 },
+                className: 'md:hidden bg-white border-t border-gray-200 px-6 py-4 space-y-4 text-center shadow-md'
+              },
+                React.createElement('a', { href: '#sobre', onClick: () => setMenuOpen(false), className: 'block hover:text-[#a0522d]' }, 'Sobre'),
+                React.createElement('a', { href: '#cardapio', onClick: () => setMenuOpen(false), className: 'block hover:text-[#a0522d]' }, 'Cardápio'),
+                React.createElement('a', { href: '#contato', onClick: () => setMenuOpen(false), className: 'block hover:text-[#a0522d]' }, 'Contato')
+              )
+            )
+          ),
+
+          /* Hero */
+          React.createElement('section', {
+            className: 'relative text-white text-center',
+            style: { backgroundImage: 'url(./assets/madeira.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }
+          },
+            React.createElement('div', { className: 'bg-[#a0522d]/80 py-20 px-4 sm:px-6' },
+              React.createElement(motion.h2, {
+                initial: { opacity: 0, y: -30 },
+                animate: { opacity: 1, y: 0 },
+                transition: { duration: 0.6 },
+                className: 'text-3xl sm:text-4xl font-bold mb-4'
+              }, 'Bem-vindo ao Art Rugal'),
+              React.createElement('p', { className: 'max-w-2xl mx-auto text-base sm:text-lg' },
+                'Sabores autênticos, ambiente acolhedor e a melhor experiência gastronômica da cidade.'
+              ),
+              React.createElement(motion.a, {
+                href: '#cardapio',
+                whileHover: { scale: 1.08, boxShadow: '0px 6px 18px rgba(0,0,0,0.25)' },
+                whileTap: { scale: 0.95 },
+                className: 'mt-6 inline-block bg-white text-[#a0522d] px-5 py-3 rounded-2xl font-semibold shadow-md hover:bg-gray-100'
+              }, 'Ver Cardápio')
+            )
+          ),
+
+          /* Sobre */
+          React.createElement('section', { id: 'sobre', className: 'py-16 px-4 sm:px-6 max-w-6xl mx-auto text-center' },
+            React.createElement(motion.h3, {
+              initial: { opacity: 0, y: 40 },
+              whileInView: { opacity: 1, y: 0 },
+              viewport: { once: true, amount: 0.3 },
+              transition: { duration: 0.5 },
+              className: 'text-2xl sm:text-3xl font-bold text-[#a0522d] mb-4'
+            }, 'Nossa História'),
+            React.createElement('p', { className: 'text-base sm:text-lg leading-relaxed' },
+              'O Art Rugal nasceu da paixão por unir boa comida e arte. Cada prato é preparado com cuidado, trazendo ingredientes frescos e um toque especial que transforma cada refeição em uma experiência inesquecível.'
+            )
+          ),
+
+          /* Cardápio */
+          React.createElement('section', {
+            id: 'cardapio',
+            className: 'py-16 px-4 sm:px-6',
+            style: { backgroundImage: 'url(./assets/madeira.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }
+          },
+            React.createElement('div', { className: 'bg-[#fdf6f0]/90 rounded-2xl p-6 sm:p-10 max-w-6xl mx-auto' },
+              React.createElement(motion.h3, {
+                initial: { opacity: 0, y: 40 },
+                whileInView: { opacity: 1, y: 0 },
+                viewport: { once: true, amount: 0.3 },
+                transition: { duration: 0.5 },
+                className: 'text-2xl sm:text-3xl font-bold text-[#a0522d] text-center mb-10'
+              }, 'Cardápio'),
+              React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8' },
+                [1,2,3].map((item, index) => (
+                  React.createElement(motion.div, {
+                    key: index,
+                    initial: { opacity: 0, y: 50 },
+                    whileInView: { opacity: 1, y: 0 },
+                    viewport: { once: true, amount: 0.2 },
+                    transition: { duration: 0.5, delay: index * 0.2 },
+                    whileHover: { scale: 1.05, boxShadow: '0px 8px 20px rgba(0,0,0,0.2)' },
+                    className: 'bg-white rounded-2xl shadow-md p-6 cursor-pointer'
+                  },
+                    React.createElement('h4', { className: 'text-lg sm:text-xl font-semibold mb-2' }, `Prato ${item}`),
+                    React.createElement('p', { className: 'text-gray-600 mb-2' }, 'Descrição do prato delicioso.'),
+                    React.createElement('span', { className: 'font-bold text-[#a0522d]' }, `R$ ${(25 + item * 7).toFixed(2)}`)
+                  )
+                ))
+              )
+            )
+          ),
+
+          /* Contato */
+          React.createElement('section', { id: 'contato', className: 'py-16 px-4 sm:px-6 max-w-6xl mx-auto text-center' },
+            React.createElement(motion.h3, {
+              initial: { opacity: 0, y: 40 },
+              whileInView: { opacity: 1, y: 0 },
+              viewport: { once: true, amount: 0.3 },
+              transition: { duration: 0.5 },
+              className: 'text-2xl sm:text-3xl font-bold text-[#a0522d] mb-4'
+            }, 'Contato'),
+            React.createElement('p', { className: 'mb-2' }, '📍 567 R. Floriano Peixoto'),
+            React.createElement('p', { className: 'mb-2' },
+              '📞 ', React.createElement('a', { href: 'tel:+5585994240262', className: 'text-[#a0522d] font-semibold hover:underline' }, '(85) 99424-0262')
+            ),
+            React.createElement('p', { className: 'mb-4' },
+              '💬 ',
+              React.createElement(motion.a, {
+                href: 'https://wa.me/5585994240262',
+                target: '_blank',
+                whileHover: { scale: 1.08, boxShadow: '0px 6px 18px rgba(0,0,0,0.25)' },
+                whileTap: { scale: 0.95 },
+                className: 'inline-block bg-[#25D366] text-white font-semibold px-5 py-3 rounded-2xl shadow-md hover:bg-[#20b954]'
+              }, 'Falar no WhatsApp')
+            ),
+            React.createElement('p', { className: 'mb-2' },
+              '✉️ ', React.createElement('a', { href: 'mailto:niielp0@gmail.com', className: 'text-[#a0522d] font-semibold hover:underline' }, 'niielp0@gmail.com')
+            ),
+            React.createElement('a', {
+              href: 'https://www.instagram.com/art.rugal?igsh=YzljYTk1ODg3Zg==',
+              target: '_blank',
+              className: 'text-[#a0522d] font-semibold hover:underline'
+            }, 'Instagram')
+          ),
+
+          /* Footer */
+          React.createElement('footer', { className: 'bg-[#a0522d] text-white py-6 text-center' },
+            React.createElement('div', { className: 'flex flex-col sm:flex-row justify-center items-center space-y-3 sm:space-y-0 sm:space-x-3' },
+              React.createElement('img', { src: './assets/logo.jpg', alt: 'Logo', width: 35, height: 35, className: 'rounded-full' }),
+              React.createElement('p', { className: 'text-sm sm:text-base' }, `© ${new Date().getFullYear()} Art Rugal - Todos os direitos reservados`)
+            )
+          )
+        )
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(React.createElement(RestauranteSite));
+  </script>
+</body>
+</html>
